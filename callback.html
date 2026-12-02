@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TikTok authorization - MizanVerse Uploader</title><link rel="stylesheet" href="style.css"></head><body><main>
+<h1>TikTok authorization</h1><nav><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+<div id="ok" style="display:none"><p>MizanVerse Academy has authorized MizanVerse Uploader to upload its own videos to its own TikTok account.</p>
+<p>Copy this authorization code and paste it into the MizanVerse Uploader tool on the owner's computer:</p>
+<p><code id="code" style="word-break:break-all;display:block;background:#12322a;padding:14px;border-radius:10px"></code></p><button id="copy" style="background:#f6c445;border:0;border-radius:8px;padding:10px 20px;font-weight:700;cursor:pointer">Copy code</button></div>
+<div id="bad" style="display:none"><p>Authorization was not completed.</p><p id="why"></p></div>
+<script>
+const q=new URLSearchParams(location.search),c=q.get('code'),e=q.get('error_description')||q.get('error');
+if(c){document.getElementById('ok').style.display='block';document.getElementById('code').textContent=c;document.getElementById('copy').onclick=()=>navigator.clipboard.writeText(c)}
+else{document.getElementById('bad').style.display='block';document.getElementById('why').textContent=e||'No code was received. Please start again from the tool.'}
+</script></main></body></html>
